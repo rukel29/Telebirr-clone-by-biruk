@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -7,10 +6,13 @@ class GridContent extends StatelessWidget {
     super.key,
     required this.gridIcon,
     required this.gridLabel,
+    this.onTaps = const [],
   });
 
   final List<Widget> gridIcon;
   final List<String> gridLabel;
+  // onTaps[i] runs when cell i is tapped. Cells without an entry do nothing.
+  final List<VoidCallback?> onTaps;
 
   @override
   Widget build(BuildContext context) {
@@ -25,30 +27,35 @@ class GridContent extends StatelessWidget {
       ),
       itemCount: 8,
       itemBuilder: (context, index) {
-        return Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
+        final onTap = index < onTaps.length ? onTaps[index] : null;
+        return Material(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          child: InkWell(
             borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              gridIcon[index],
-              const SizedBox(height: 5),
-              Text(
-                gridLabel[index],
-                maxLines: 3,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.black,
-                  overflow: TextOverflow.ellipsis,
-                  fontSize: 12,
-                  letterSpacing: 0.5,
-                  fontWeight: FontWeight.w500,
-                  height: 0,
+            onTap: onTap,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                gridIcon[index],
+                const SizedBox(
+                  height: 5,
                 ),
-              ),
-            ],
+                Text(
+                  gridLabel[index],
+                  maxLines: 3,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.black,
+                    overflow: TextOverflow.ellipsis,
+                    fontSize: 12,
+                    letterSpacing: 0.5,
+                    fontWeight: FontWeight.w500,
+                    height: 0,
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -58,7 +65,6 @@ class GridContent extends StatelessWidget {
 
 class GridIcons extends StatelessWidget {
   final IconData icon;
-
   const GridIcons({
     super.key,
     required this.icon,
@@ -93,23 +99,18 @@ List<Widget> topGridIcon = const [
   GridIcons(icon: Icons.ad_units_outlined),
   GridIcons(icon: Icons.clean_hands_sharp),
   Image(image: AssetImage('images/dashen.png'), width: 20),
-  Image(image: AssetImage('images/cbe.png'), width: 40),
+  Image(
+    image: AssetImage('images/cbe.png'),
+    width: 40,
+  ),
   GridIcons(icon: Icons.storefront),
   GridIcons(icon: Icons.window_sharp),
 ];
-
 List<Widget> bottomGridIcon = const [
   Image(image: AssetImage('images/christmas.png'), width: 70),
   Image(image: AssetImage('images/ethio-logo.png'), width: 30),
   GridIcons(icon: Icons.calendar_month_outlined),
-  Padding(
-    padding: EdgeInsets.all(8.0),
-    child: FaIcon(
-      FontAwesomeIcons.bank,
-      color: Color.fromRGBO(140, 197, 68, 0.85),
-      size: 30,
-    ),
-  ),
+  GridIcons(icon: FontAwesomeIcons.bank),
   GridIcons(icon: Icons.wallet_sharp),
   GridIcons(icon: Icons.payments_outlined),
   GridIcons(icon: Icons.location_on),
