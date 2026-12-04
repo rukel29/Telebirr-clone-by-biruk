@@ -1,10 +1,10 @@
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:marquee/marquee.dart';
 import 'package:telebirrbybr7/constants.dart';
+import 'package:telebirrbybr7/screens/send_money_screen.dart';
 import 'package:telebirrbybr7/widgets/balance_info.dart';
 import 'package:telebirrbybr7/widgets/grid_content.dart';
 import 'package:telebirrbybr7/widgets/notification_area.dart';
@@ -34,8 +34,14 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Image.asset('images/ethio.png', width: 100),
-            Image.asset('images/telebirr.png', width: 60),
+            Image.asset(
+              'images/ethio.png',
+              width: 100,
+            ),
+            Image.asset(
+              'images/telebirr.png',
+              width: 60,
+            )
           ],
         ),
       ),
@@ -115,18 +121,25 @@ class _HomeScreenState extends State<HomeScreen> {
             child: SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.only(
-                  left: 8.0,
-                  right: 8,
-                  top: 5,
-                  bottom: 10,
-                ),
+                    left: 8.0, right: 8, top: 5, bottom: 10),
                 child: Column(
                   children: [
                     GridContent(
                       gridIcon: topGridIcon,
                       gridLabel: topGridLabel,
+                      onTaps: [
+                        // 0 = Send Money
+                        () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SendMoneyScreen(),
+                              ),
+                            ),
+                      ],
                     ),
-                    const SizedBox(height: 15),
+                    const SizedBox(
+                      height: 15,
+                    ),
                     CarouselSlider(
                       options: CarouselOptions(
                         autoPlay: true,
@@ -143,13 +156,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             return Container(
                               height: 150,
                               width: MediaQuery.of(context).size.width,
-                              margin: const EdgeInsets.symmetric(
-                                horizontal: 10.0,
-                              ),
+                              margin:
+                                  const EdgeInsets.symmetric(horizontal: 10.0),
                               decoration: const BoxDecoration(
-                                color: Colors.transparent,
+                                  color: Colors.transparent),
+                              child: Container(
+                                child: image,
                               ),
-                              child: Container(child: image),
                             );
                           },
                         );
@@ -169,12 +182,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     SizedBox(
                       height: MediaQuery.of(context).size.height * 0.1,
-                    ),
+                    )
                   ],
                 ),
               ),
             ),
-          ),
+          )
         ],
       ),
       floatingActionButton: Padding(
@@ -196,14 +209,17 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.qr_code_scanner_rounded, size: 24),
+                  Icon(
+                    Icons.qr_code_scanner_rounded,
+                    size: 24,
+                  ),
                   Text(
                     '  Scan QR',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
-                  ),
+                  )
                 ],
               ),
             ),
@@ -228,7 +244,7 @@ class ImageSliderIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return DotsIndicator(
       dotsCount: carouselImages.length,
-      position: _currentIndex.toDouble(),
+      position: _currentIndex,
       decorator: DotsDecorator(
         color: Colors.white,
         shape: RoundedRectangleBorder(
@@ -247,7 +263,9 @@ class ImageSliderIndicator extends StatelessWidget {
 }
 
 class DropDownLang extends StatelessWidget {
-  const DropDownLang({super.key});
+  const DropDownLang({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
