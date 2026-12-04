@@ -244,7 +244,7 @@ class ImageSliderIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return DotsIndicator(
       dotsCount: carouselImages.length,
-      position: _currentIndex,
+      position: _currentIndex.toDouble(),
       decorator: DotsDecorator(
         color: Colors.white,
         shape: RoundedRectangleBorder(
